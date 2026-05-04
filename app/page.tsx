@@ -213,7 +213,7 @@ export default function Home() {
             src="/kabeuchi-dojo/images/shihan.png"
             alt="塾長"
             fill
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "cover", objectPosition: "top" }}
             priority
           />
         </motion.div>
