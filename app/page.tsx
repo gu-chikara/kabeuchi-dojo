@@ -1,65 +1,243 @@
+"use client";
+
 import Image from "next/image";
+import { motion } from "framer-motion";
+
+const NAV_LINKS = [
+  { label: "入門案内", href: "#" },
+  { label: "道場訓", href: "#" },
+  { label: "お問い合わせ", href: "#" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <div style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
+      {/* Navbar */}
+      <nav
+        style={{
+          backgroundColor: "#0a0a0a",
+          borderBottom: "1px solid #D4AF37",
+          padding: "0 40px",
+          height: "60px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 100,
+        }}
+      >
+        <span
+          style={{
+            color: "#D4AF37",
+            fontFamily: "var(--font-noto-serif-jp), serif",
+            fontSize: "20px",
+            fontWeight: 700,
+          }}
+        >
+          壁打ち道場
+        </span>
+        <div style={{ display: "flex", gap: "32px" }}>
+          {NAV_LINKS.map((link) => (
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              key={link.label}
+              href={link.href}
+              style={{ color: "#999", textDecoration: "none", fontSize: "14px" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#D4AF37")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#999")}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              {link.label}
+            </a>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+      </nav>
+
+      {/* FV */}
+      <div
+        className="fv-container"
+        style={{
+          display: "flex",
+          minHeight: "100vh",
+          paddingTop: "60px",
+        }}
+      >
+        {/* Left column */}
+        <div
+          className="fv-left"
+          style={{
+            width: "50%",
+            display: "flex",
+            alignItems: "center",
+            padding: "60px",
+          }}
+        >
+          <div style={{ maxWidth: "520px" }}>
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              style={{
+                color: "#D4AF37",
+                fontSize: "13px",
+                letterSpacing: "0.2em",
+                marginBottom: "20px",
+              }}
+            >
+              思考の壁打ち道場
+            </motion.p>
+
+            <motion.h1
+              className="fv-main-catch"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              style={{
+                color: "#F0F0F0",
+                fontFamily: "var(--font-noto-serif-jp), serif",
+                fontSize: "3rem",
+                fontWeight: 700,
+                lineHeight: 1.4,
+                marginBottom: "24px",
+              }}
+            >
+              お前の考えは甘い！
+              <br />
+              出直してこい！！
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              style={{
+                color: "#D4AF37",
+                fontSize: "16px",
+                fontStyle: "italic",
+                marginBottom: "28px",
+              }}
+            >
+              …でも、その"甘さ"の中に答えがある。
+            </motion.p>
+
+            <motion.div
+              initial={{ width: 0 }}
+              animate={{ width: 40 }}
+              transition={{ duration: 0.5, delay: 0.8 }}
+              style={{
+                height: "2px",
+                backgroundColor: "#C41E1E",
+                marginBottom: "28px",
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              style={{
+                color: "#999",
+                fontSize: "14px",
+                lineHeight: 1.9,
+                marginBottom: "40px",
+              }}
+            >
+              あなたのモヤモヤを、塾長が本気で叩きます。
+              <br />
+              叩いた先に、本当にやりたいことが見えてくる。
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 1.0 }}
+              style={{ marginBottom: "16px" }}
+            >
+              <motion.a
+                href="#"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ duration: 0.2 }}
+                style={{
+                  display: "inline-block",
+                  backgroundColor: "#C41E1E",
+                  color: "#fff",
+                  borderRadius: "4px",
+                  padding: "16px 40px",
+                  fontWeight: 700,
+                  fontSize: "16px",
+                  textDecoration: "none",
+                  cursor: "pointer",
+                }}
+              >
+                入門を申し込む
+              </motion.a>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.0 }}
+              style={{ color: "#666", fontSize: "12px" }}
+            >
+              ※ 初回無料・オンライン60分・勧誘なし
+            </motion.p>
+          </div>
         </div>
-      </main>
+
+        {/* Right column */}
+        <motion.div
+          className="fv-right"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, delay: 0.2 }}
+          style={{
+            width: "50%",
+            position: "relative",
+            height: "calc(100vh - 60px)",
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "120px",
+              height: "100%",
+              background: "linear-gradient(to right, #0a0a0a, transparent)",
+              zIndex: 10,
+            }}
+          />
+          <Image
+            src="/kabeuchi-dojo/images/shihan.png"
+            alt="塾長"
+            fill
+            style={{ objectFit: "cover" }}
+            priority
+          />
+        </motion.div>
+      </div>
+
+      <style>{`
+        @media (max-width: 768px) {
+          .fv-container {
+            flex-direction: column !important;
+          }
+          .fv-left {
+            width: 100% !important;
+            padding: 40px 24px !important;
+          }
+          .fv-right {
+            width: 100% !important;
+            height: 350px !important;
+            position: relative !important;
+          }
+          .fv-main-catch {
+            font-size: 2rem !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
